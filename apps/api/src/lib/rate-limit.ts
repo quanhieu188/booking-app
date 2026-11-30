@@ -6,5 +6,5 @@ export const authLimiter = rateLimit({
     skipSuccessfulRequests: true, //chỉ tính các lần thử thất bại
     standardHeaders: "draft-7",
     legacyHeaders: false,
-    message: { error: "Too many attempts, please try again later" }
+    message: { error: "Too many attempts, please try again later", code: "TOO_MANY_REQUESTS" },
 });

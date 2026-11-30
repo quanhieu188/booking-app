@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import { env } from "../../config/env.js";
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
-import type { LoginInput, RegisterInput } from "./auth.schemas.js";
+import type { LoginInput, RegisterInput } from "@booking/shared";
 import { PublicUser, toPublicUser } from "../../lib/public-user.js";
 import { isUniqueViolation } from "../../lib/prisma-errors.js";
 

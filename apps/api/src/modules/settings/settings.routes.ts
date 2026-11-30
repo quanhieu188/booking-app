@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { requireAuth } from "../auth/auth.middleware.js";
-import { updateSettingsSchema } from "./settings.schemas.js";
+import { updateSettingsSchema } from "@booking/shared";
 import { updateSettings } from "./settings.service.js";
 
 export const settingsRouter = Router();

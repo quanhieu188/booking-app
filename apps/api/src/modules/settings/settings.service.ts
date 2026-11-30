@@ -2,7 +2,7 @@ import { HttpError } from "../../lib/http-error.js";
 import { isUniqueViolation } from "../../lib/prisma-errors.js";
 import { prisma } from "../../lib/prisma.js";
 import { toPublicUser, type PublicUser } from "../../lib/public-user.js";
-import type { UpdateSettingsInput } from "./settings.schemas.js";
+import type { UpdateSettingsInput } from "@booking/shared";
 
 export async function updateSettings(
   userId: string,

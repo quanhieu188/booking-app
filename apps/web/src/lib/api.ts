@@ -5,13 +5,15 @@ export type ApiIssue = { path: string; message: string };
 export class ApiError extends Error {
   status: number;
   issues?: ApiIssue[];
+  code?: string;
 
-  constructor(status: number, message: string, issues?: ApiIssue[]) {
+  constructor(status: number, message: string, issues?: ApiIssue[], code?: string) {
     super(message);
     this.status = status;
     this.issues = issues;
+    this.code = code;
   }
-};
+}
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
   const res = await fetch(`${API_URL}${path}`, {
@@ -27,7 +29,7 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
-    throw new ApiError(res.status, data?.error ?? "Something went wrong", data?.issues);
+    throw new ApiError(res.status, data?.error ?? "Something went wrong", data?.issues, data?.code);
   }
   return data as T;
 };

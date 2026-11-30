@@ -1,6 +1,5 @@
 import { prisma } from "../../lib/prisma.js";
-import type { Interval } from "./availability.schemas.js";
-import { toMinutes, toTime } from "./availability.time.js";
+import { toMinutes, toTime, type Interval } from "@booking/shared";
 
 export async function getAvailability(userId: string): Promise<Interval[]> {
   const rows = await prisma.availability.findMany({

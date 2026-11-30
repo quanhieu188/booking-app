@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { env } from "./config/env.js";
-import { errorHandler } from "./lib/error-handler.js";
+import { errorHandler, notFoundHandler } from "./lib/error-handler.js";
 import cookieParser from "cookie-parser";
 import { authRouter } from "./modules/auth/auth.routes.js";
 import { availabilityRouter } from "./modules/availability/availability.routes.js";
@@ -20,6 +20,7 @@ app.use("/auth", authRouter);
 app.use("/availability", availabilityRouter);
 app.use("/settings", settingsRouter);
 
+app.use(notFoundHandler);
 app.use(errorHandler);
 
 app.listen(env.PORT, () => {

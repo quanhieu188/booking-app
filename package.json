@@ -2,12 +2,12 @@
   "name": "booking-app",
   "private": true,
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "dev": "pnpm --filter @booking/shared build && pnpm -r --parallel dev",
     "build": "pnpm -r build",
     "lint": "eslint .",
-    "typecheck": "pnpm -r typecheck",
-    "format": "prettier --write .",
-    "test": "pnpm -r --if-present test"
+    "typecheck": "pnpm --filter @booking/shared build && pnpm -r typecheck",
+    "test": "pnpm --filter @booking/shared build && pnpm -r --if-present test",
+    "format": "prettier --write ."
   },
   "devEngines": {
     "packageManager": {

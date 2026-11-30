@@ -2,8 +2,8 @@ import { Router } from "express";
 import { COOKIE_NAME, cookieOptions } from "./auth.cookie.js";
 import { requireAuth } from "./auth.middleware.js";
 import { authLimiter } from "../../lib/rate-limit.js";
-import { loginSchema, registerSchema } from "./auth.schemas.js";
 import { login, register, signToken, getUserById } from "./auth.service.js";
+import { loginSchema, registerSchema } from "@booking/shared";
 
 export const authRouter = Router();
 

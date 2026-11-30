@@ -1,5 +1,6 @@
-export type Range = { start: string; end: string };
-export type Interval = Range & { weekday: number };
+import { toMinutes, toTime, type Interval, type Range } from "@booking/shared";
+
+export type { Interval, Range };
 export type DaySchedule = {
   weekday: number; // 1 = Monday ... 7 = Sunday (khớp với API)
   label: string;
@@ -8,18 +9,6 @@ export type DaySchedule = {
 };
 
 export const MAX_RANGES_PER_DAY = 5;
-
-export function toMinutes(time: string): number {
-  if (!time) return NaN;
-  const [h, m] = time.split(":").map(Number);
-  return h * 60 + m;
-}
-
-export function toTime(minutes: number): string {
-  const h = String(Math.floor(minutes / 60)).padStart(2, "0");
-  const m = String(minutes % 60).padStart(2, "0");
-  return `${h}:${m}`;
-}
 
 export const WEEKDAYS = [
   { weekday: 1, label: "Monday" },
