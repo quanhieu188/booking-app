@@ -20,3 +20,5 @@ Requirements: Node.js 20+ and pnpm.
 
 - Web: http://localhost:3000
 - API: http://localhost:4000/health
+
+`pnpm test` needs Docker running (it uses a separate `booking_app_test` database).
