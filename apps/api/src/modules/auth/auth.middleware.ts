@@ -12,7 +12,7 @@ declare global {
       userId?: string;
     }
   }
-};
+}
 
 export const requireAuth: RequestHandler = (req, _res, next) => {
   const token = req.cookies?.[COOKIE_NAME];

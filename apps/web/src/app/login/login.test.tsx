@@ -8,7 +8,7 @@ import LoginPage from "./page";
 const { push } = vi.hoisted(() => ({ push: vi.fn() }));
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 
-const API = "http://localhost:4000";
+const API = "http://localhost:3000/api";
 
 async function fillAndSubmit(email: string, password: string) {
   const user = userEvent.setup();

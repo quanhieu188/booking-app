@@ -25,12 +25,9 @@ describe("slugSchema", () => {
 });
 
 describe("timezoneSchema", () => {
-  it.each(["Asia/Ho_Chi_Minh", "UTC", "America/New_York", "Europe/London"])(
-    "accepts %s",
-    (tz) => {
-      expect(timezoneSchema.safeParse(tz).success).toBe(true);
-    },
-  );
+  it.each(["Asia/Ho_Chi_Minh", "UTC", "America/New_York", "Europe/London"])("accepts %s", (tz) => {
+    expect(timezoneSchema.safeParse(tz).success).toBe(true);
+  });
 
   it.each(["Mars/Phobos", "not a zone", ""])("rejects %j", (tz) => {
     expect(timezoneSchema.safeParse(tz).success).toBe(false);

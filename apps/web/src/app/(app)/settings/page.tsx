@@ -115,7 +115,12 @@ function SettingsFormView({ user }: { user: User }) {
       </div>
 
       <div className="space-y-2">
-        <FormField id="slug" label="Your public link" error={errors.slug?.message} {...register("slug")} />
+        <FormField
+          id="slug"
+          label="Your public link"
+          error={errors.slug?.message}
+          {...register("slug")}
+        />
         <p className="text-sm text-gray-600">
           {window.location.origin}/<strong>{slugPreview}</strong>. Changing it breaks links you have
           already shared.

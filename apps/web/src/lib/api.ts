@@ -1,4 +1,6 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+function apiUrl(path: string): string {
+  return new URL(`/api${path}`, window.location.origin).toString();
+}
 
 export type ApiIssue = { path: string; message: string };
 
@@ -16,9 +18,9 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const res = await fetch(`${API_URL}${path}`, {
+  const res = await fetch(apiUrl(path), {
     ...init,
-    credentials: "include", // bắt buộc để trình duyệt gửi và nhận cookie
+    credentials: "same-origin",
     headers: {
       ...(init.body ? { "Content-Type": "application/json" } : {}),
       ...init.headers,
@@ -29,7 +31,10 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
 
   const data = await res.json().catch(() => null);
   if (!res.ok) {
+    if (data === null && res.status >= 500) {
+      throw new ApiError(res.status, "Cannot reach the server");
+    }
     throw new ApiError(res.status, data?.error ?? "Something went wrong", data?.issues, data?.code);
   }
   return data as T;
-};
+}

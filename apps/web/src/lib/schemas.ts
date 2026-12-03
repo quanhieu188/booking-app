@@ -1,8 +1,4 @@
-import {
-  loginSchema,
-  registerSchema,
-  settingsFormSchema as settingsSchema,
-} from "@booking/shared";
+import { loginSchema, registerSchema, settingsFormSchema as settingsSchema } from "@booking/shared";
 import type { z } from "zod";
 
 export { loginSchema, registerSchema, settingsSchema };

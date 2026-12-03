@@ -6,4 +6,4 @@ import { useState, type ReactNode } from "react";
 export function Providers({ children }: { children: ReactNode }) {
   const [client] = useState(() => new QueryClient());
   return <QueryClientProvider client={client}>{children}</QueryClientProvider>;
-};
+}

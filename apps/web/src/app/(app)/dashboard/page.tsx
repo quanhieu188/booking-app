@@ -11,4 +11,4 @@ export default function DashboardPage() {
       <p className="text-sm text-gray-600">Your public link will be /{user?.slug}</p>
     </div>
   );
-};
+}

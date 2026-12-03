@@ -27,8 +27,12 @@ describe("updateAvailabilitySchema", () => {
   });
 
   it("rejects an end time that is not after the start time", () => {
-    expect(errorMessages([day(1, "17:00", "09:00")])).toContain("End time must be after start time");
-    expect(errorMessages([day(1, "09:00", "09:00")])).toContain("End time must be after start time");
+    expect(errorMessages([day(1, "17:00", "09:00")])).toContain(
+      "End time must be after start time",
+    );
+    expect(errorMessages([day(1, "09:00", "09:00")])).toContain(
+      "End time must be after start time",
+    );
   });
 
   it("rejects overlapping ranges on the same day", () => {
