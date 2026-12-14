@@ -17,9 +17,16 @@ export const slotsQuerySchema = z.object({
 
 export type SlotsQuery = z.infer<typeof slotsQuerySchema>;
 
+// Thông tin công khai của host
+export type PublicHost = { name: string; timezone: string; slotMinutes: number };
+
+// GET /public/:slug
+export type PublicHostResponse = { host: PublicHost };
+
+// GET /public/:slug/slots
 export type PublicSlotsResponse = {
-  host: { name: string; timezone: string; slotMinutes: number };
+  host: PublicHost;
   date: string;
-  timezone: string;
+  timezone: string; // múi giờ đã dùng để chia ngày (của người xem)
   slots: Slot[];
 };

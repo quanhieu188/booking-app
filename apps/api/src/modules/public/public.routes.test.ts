@@ -175,4 +175,49 @@ describe("GET /public/:slug/slots", () => {
       expect(res.headers["cache-control"]).toBe("no-store");
     });
   });
+  describe("GET /public/:slug", () => {
+    it("answers 404 for a host that does not exist", async () => {
+      const res = await get("/public/nobody");
+
+      expect(res.status).toBe(404);
+      expect(res.body).toEqual({ error: "Host not found", code: "NOT_FOUND" });
+    });
+
+    it("returns only the public profile of the host", async () => {
+      const host = await createHost({ name: "Quan Hieu", slotMinutes: 45 });
+
+      const res = await get("/public/demo-host");
+
+      expect(res.status).toBe(200);
+      expect(res.body).toEqual({
+        host: { name: "Quan Hieu", timezone: "Asia/Ho_Chi_Minh", slotMinutes: 45 },
+      });
+      expect(JSON.stringify(res.body)).not.toContain(host.email);
+      expect(JSON.stringify(res.body)).not.toContain(host.id);
+    });
+
+    it("finds the host whatever the case of the slug", async () => {
+      await createHost();
+
+      const res = await get("/public/DEMO-Host");
+
+      expect(res.status).toBe(200);
+    });
+
+    it("works for a host who has not set any availability yet", async () => {
+      await createHost();
+
+      const res = await get("/public/demo-host");
+
+      expect(res.status).toBe(200);
+    });
+
+    it("asks caches not to store the answer", async () => {
+      await createHost();
+
+      const res = await get("/public/demo-host");
+
+      expect(res.headers["cache-control"]).toBe("no-store");
+    });
+  });
 });

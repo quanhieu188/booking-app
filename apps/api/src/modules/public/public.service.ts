@@ -4,6 +4,7 @@ import {
   toTime,
   type PublicSlotsResponse,
   type SlotsQuery,
+  type PublicHostResponse
 } from "@booking/shared";
 import { HttpError } from "../../lib/http-error.js";
 import { prisma } from "../../lib/prisma.js";
@@ -62,4 +63,14 @@ export async function getPublicSlots(
     timezone: viewerTimezone,
     slots,
   };
+}
+
+export async function getPublicHost(slug: string): Promise<PublicHostResponse> {
+  const host = await prisma.user.findUnique({
+    where: { slug: slug.toLowerCase() },
+    select: { name: true, timezone: true, slotMinutes: true },
+  });
+  if (!host) throw new HttpError(404, "Host not found");
+
+  return { host };
 }
