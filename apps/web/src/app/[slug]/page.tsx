@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import { HostHeader } from "@/components/host-header";
 import { getPublicHost } from "@/lib/public-api";
+import { BookingSection } from "@/components/booking-section";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -34,7 +35,7 @@ export default async function PublicBookingPage({ params }: Props) {
           <h2 id="pick-a-date" className="text-lg font-semibold">
             Select a date
           </h2>
-          <p className="mt-2 text-sm text-gray-600">The calendar will appear here.</p>
+          <BookingSection />
         </section>
       </div>
     </main>
